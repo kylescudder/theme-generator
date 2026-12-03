@@ -78,3 +78,28 @@ test('enables Contact Support only once name and organisation are filled', async
 test('renders the live preview', async ({ page }) => {
   await expect(page.getByText('Jobs Screen')).toBeVisible()
 })
+
+test('picks a primary colour with the colour picker', async ({ page }) => {
+  const primaryPicker = page.locator('div.space-y-3', {
+    has: page.locator('#primary')
+  })
+  const primary = page.locator('#primary')
+  const shade = page.locator('#primaryShade')
+  const tint = page.locator('#primaryTint')
+  const before = {
+    primary: await primary.inputValue(),
+    shade: await shade.inputValue(),
+    tint: await tint.inputValue()
+  }
+
+  // Clicking the hue strip commits a new colour when the pointer is released
+  await primaryPicker.locator('.react-colorful__hue').click({
+    position: { x: 40, y: 8 }
+  })
+
+  await expect(primary).not.toHaveValue(before.primary)
+  await expect(primary).toHaveValue(/^#[0-9a-f]{6}$/i)
+  // Derived colours must follow the committed primary, not stay stale
+  await expect(shade).not.toHaveValue(before.shade)
+  await expect(tint).not.toHaveValue(before.tint)
+})
