@@ -84,15 +84,22 @@ test('picks a primary colour with the colour picker', async ({ page }) => {
     has: page.locator('#primary')
   })
   const primary = page.locator('#primary')
-  const before = await primary.inputValue()
+  const shade = page.locator('#primaryShade')
+  const tint = page.locator('#primaryTint')
+  const before = {
+    primary: await primary.inputValue(),
+    shade: await shade.inputValue(),
+    tint: await tint.inputValue()
+  }
 
   // Clicking the hue strip commits a new colour when the pointer is released
   await primaryPicker.locator('.react-colorful__hue').click({
     position: { x: 40, y: 8 }
   })
 
-  const after = await primary.inputValue()
-  expect(after).toMatch(/^#[0-9a-f]{6}$/i)
-  expect(after).not.toBe(before)
-  await expect(page.locator('#primaryContrast')).toHaveValue(/^#[0-9a-f]{6}$/i)
+  await expect(primary).not.toHaveValue(before.primary)
+  await expect(primary).toHaveValue(/^#[0-9a-f]{6}$/i)
+  // Derived colours must follow the committed primary, not stay stale
+  await expect(shade).not.toHaveValue(before.shade)
+  await expect(tint).not.toHaveValue(before.tint)
 })
