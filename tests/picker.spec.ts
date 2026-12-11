@@ -32,15 +32,29 @@ test('picks a primary colour with the colour picker', async ({ page }) => {
   await expect(primary).toHaveValue(picked)
 })
 
-test('picks a primary colour by tapping the picker @mobile', async ({
+test('picks a primary colour by dragging on a touch screen @mobile', async ({
   page
 }) => {
   const primary = page.locator('#primary')
   const before = await derivedPrimary(page)
+  const hue = pickerFor(page, 'primary').getByRole('slider', { name: 'Hue' })
+  await hue.scrollIntoViewIfNeeded()
+  const box = (await hue.boundingBox())!
+  const y = box.y + box.height / 2
 
-  await pickerFor(page, 'primary')
-    .getByRole('slider', { name: 'Hue' })
-    .tap({ position: { x: 40, y: 8 } })
+  // A real touch drag through Chromium's input pipeline. Unlike a tap, a drag
+  // fires no compatibility mouse events, so only the touch handlers can commit.
+  const cdp = await page.context().newCDPSession(page)
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: x === undefined ? [] : [{ x, y }]
+    })
+  await touch('touchStart', box.x + 20)
+  for (const fraction of [0.2, 0.3, 0.4]) {
+    await touch('touchMove', box.x + box.width * fraction)
+  }
+  await touch('touchEnd')
 
   await expect(primary).not.toHaveValue(before.primary)
   await expect(page.locator('#primaryShade')).not.toHaveValue(before.shade)
