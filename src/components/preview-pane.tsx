@@ -49,6 +49,7 @@ export function PreviewPane({ colors }: PreviewPaneProps) {
           <div className='flex items-center justify-between border-b bg-white p-4'>
             <div className='flex items-center space-x-3'>
               <div
+                data-testid='preview-avatar'
                 className='flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white'
                 style={{ backgroundColor: colors.primary }}
               >

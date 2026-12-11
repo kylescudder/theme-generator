@@ -57,6 +57,17 @@ jobs:
           set -o pipefail
           mkdir -p artifacts/e2e-ci
           bun run test:e2e 2>&1 | tee artifacts/e2e-ci/run.log
+      - name: Run end-to-end tests against the production image
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e2e-ci
+          docker build -t theme-generator:e2e --build-arg THEME_GENERATOR_REVISION="$GITHUB_SHA" .
+          docker run -d --name theme-generator-e2e -p 127.0.0.1:8080:8080 theme-generator:e2e
+          trap 'docker rm -f theme-generator-e2e' EXIT
+          timeout 60 sh -c 'until wget -qO- http://127.0.0.1:8080/healthz; do sleep 1; done'
+          PLAYWRIGHT_BASE_URL=http://127.0.0.1:8080 E2E_RUN_NAME=container \
+            bun run test:e2e 2>&1 | tee artifacts/e2e-ci/run-container.log
       - name: Save test reports and evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -65,5 +76,7 @@ jobs:
           retention-days: 7
           path: |
             playwright-report/
+            playwright-report-container/
             test-results/
+            test-results-container/
             artifacts/e2e-ci/

@@ -9,8 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "test": "bun test src",
-    "test:e2e": "playwright test",
+    "test": "bun scripts/check-test-markers.ts && mkdir -p test-results/unit && bun test src --reporter=junit --reporter-outfile=test-results/unit/junit.xml && bun scripts/verify-results.ts unit test-results/unit/junit.xml",
+    "test:e2e": "bun scripts/e2e.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"
