@@ -108,7 +108,9 @@ test.fail(
   }
 )
 
-test('starts every visitor with the default theme', async ({ browser }) => {
+test('starts every visitor with the default theme', async ({
+  browser
+}, testInfo) => {
   // One visitor's theme must not leak into a fresh browser profile
   const first = await browser.newContext()
   const firstPage = await first.newPage()
@@ -123,5 +125,9 @@ test('starts every visitor with the default theme', async ({ browser }) => {
   await expect(secondPage.locator('#primary')).toHaveValue(
     DEFAULT_THEME.primary
   )
+  await testInfo.attach('second-visitor', {
+    body: await secondPage.screenshot(),
+    contentType: 'image/png'
+  })
   await second.close()
 })

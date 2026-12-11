@@ -21,6 +21,8 @@ export default defineConfig({
   use: {
     baseURL,
     screenshot: 'on',
+    // E2E_VIDEO=1 records every test, for PR evidence
+    video: process.env.E2E_VIDEO ? 'on' : 'off',
     trace: 'retain-on-failure'
   },
   projects: [
