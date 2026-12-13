@@ -62,6 +62,7 @@ test.describe('unknown addresses', () => {
     await page
       .getByRole('link', { name: 'Back to the mpro5 Theme Generator' })
       .click()
+    await expect(page).toHaveURL('/')
     await expect(
       page.getByRole('heading', { name: 'mpro5 Theme Generator' })
     ).toBeVisible()
