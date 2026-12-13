@@ -1,12 +1,50 @@
 ---
+import { Palette } from 'lucide-react'
 import Layout from '../layouts/Layout.astro'
+import { buttonVariants } from '../components/ui/button'
+import { cn } from '../lib/utils'
 ---
 
-<Layout>
-  <main class='flex min-h-screen flex-col items-center justify-center gap-4 p-8'>
-    <h1 class='text-3xl font-bold'>Page not found</h1>
-    <a class='text-primary underline' href='/'>
-      Back to the mpro5 Theme Generator
-    </a>
-  </main>
+<Layout title='Page not found - mpro5 Theme Generator'>
+  <div class='gradient-bg min-h-screen'>
+    <div class='mx-auto max-w-7xl px-4 py-8'>
+      <!-- The generator's header, a step down so the page heading leads -->
+      <header class='mb-12 flex items-center justify-center gap-3'>
+        <div class='rounded-2xl bg-primary/10 p-2.5'>
+          <Palette className='h-6 w-6 text-primary' aria-hidden='true' />
+        </div>
+        <p class='font-[family-name:var(--font-heading)] text-2xl font-bold text-foreground lg:text-3xl'>
+          mpro5 Theme Generator
+        </p>
+      </header>
+
+      <main class='mx-auto flex max-w-xl flex-col gap-6 rounded-xl border bg-card py-8 text-card-foreground shadow-sm'>
+        <div class='flex flex-col gap-3 px-6 sm:px-8'>
+          <h1 class='flex items-center gap-3 font-[family-name:var(--font-heading)] text-3xl font-bold lg:text-4xl'>
+            <span
+              class='h-9 w-2 shrink-0 rounded-full bg-primary'
+              aria-hidden='true'
+            ></span>
+            Page not found
+          </h1>
+          <p class='text-base leading-relaxed text-muted-foreground'>
+            There's nothing at this address. Any theme you've made is saved in
+            this browser and waiting in the generator.
+          </p>
+        </div>
+        <div class='px-6 sm:px-8'>
+          <a
+            href='/'
+            class={cn(
+              buttonVariants({ size: 'lg' }),
+              'h-auto min-h-10 w-full py-2 text-center whitespace-normal shadow-lg focus-visible:ring-primary/40 motion-reduce:transition-none sm:w-auto'
+            )}
+          >
+            <Palette aria-hidden='true' />
+            Back to the mpro5 Theme Generator
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
 </Layout>

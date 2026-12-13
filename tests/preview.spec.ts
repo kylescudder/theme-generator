@@ -55,6 +55,7 @@ test.describe('unknown addresses', () => {
   test('shows a not-found page with a way back', async ({ page }) => {
     const response = await page.goto('/no-such-page')
     expect(response?.status()).toBe(404)
+    await expect(page).toHaveTitle('Page not found - mpro5 Theme Generator')
     await expect(
       page.getByRole('heading', { name: 'Page not found' })
     ).toBeVisible()
@@ -62,6 +63,7 @@ test.describe('unknown addresses', () => {
     await page
       .getByRole('link', { name: 'Back to the mpro5 Theme Generator' })
       .click()
+    await expect(page).toHaveURL('/')
     await expect(
       page.getByRole('heading', { name: 'mpro5 Theme Generator' })
     ).toBeVisible()
