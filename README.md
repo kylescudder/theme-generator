@@ -19,7 +19,7 @@ bun run dev
 | ------------------- | --------------------------------------------------------------------------------------------- |
 | `bun run typecheck` | `astro check`                                                                                 |
 | `bun run test`      | Unit tests (colour maths, support email), with the test-count and focused/skipped test checks |
-| `bun run test:e2e`  | Builds the site and runs the Playwright journeys against it on a free port (**E2E tests**)    |
+| `bun run test:e2e`  | Builds the site and runs the Playwright journeys against it on a free port (**E2E** check)    |
 | `bun run build`     | Static output in `dist/`                                                                      |
 | `bun run format`    | Prettier with the house style                                                                 |
 

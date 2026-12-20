@@ -10,6 +10,7 @@ concurrency:
 
 jobs:
   check:
+    name: Check
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -38,7 +39,7 @@ jobs:
           python3 -B deploy/verify-runtime.py http://127.0.0.1:8080 "$GITHUB_SHA"
 
   e2e:
-    name: E2E tests
+    name: E2E
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
